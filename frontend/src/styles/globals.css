@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #030712;
+  --color-surface: rgba(15, 23, 42, 0.8);
+  --color-border: rgba(0, 217, 255, 0.15);
+  --color-accent: #00d9ff;
+  --color-accent-dim: rgba(0, 217, 255, 0.3);
+  --color-amber: #f59e0b;
+  --color-danger: #ef4444;
+  --color-text: #e2e8f0;
+  --color-text-dim: #64748b;
+  --blur-glass: blur(12px);
+  --radius-panel: 16px;
+  --glow-accent: 0 0 20px rgba(0, 217, 255, 0.4);
+  --glow-amber: 0 0 20px rgba(245, 158, 11, 0.4);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: Rajdhani, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  overflow: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(0, 217, 255, 0.25);
+}
+
+@keyframes meshShift {
+  0% {
+    filter: hue-rotate(0deg);
+    transform: scale(1);
+  }
+  100% {
+    filter: hue-rotate(10deg);
+    transform: scale(1.02);
+  }
+}
+
+.bg-mesh {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(0, 217, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(245, 158, 11, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+    #030712;
+  animation: meshShift 20s ease-in-out infinite alternate;
+}
+
+@keyframes floatSlow {
+  0% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  100% {
+    transform: translate3d(40px, -24px, 0);
+  }
+}
+
+@keyframes floatSlow2 {
+  0% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  100% {
+    transform: translate3d(-36px, 28px, 0);
+  }
+}
+
+@keyframes floatSlow3 {
+  0% {
+    transform: translate3d(-50%, 0px, 0);
+  }
+  100% {
+    transform: translate3d(-50%, -18px, 0);
+  }
+}
+
+.animate-floatSlow {
+  animation: floatSlow 18s ease-in-out infinite alternate;
+}
+
+.animate-floatSlow2 {
+  animation: floatSlow2 22s ease-in-out infinite alternate;
+}
+
+.animate-floatSlow3 {
+  animation: floatSlow3 26s ease-in-out infinite alternate;
+}
+
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+
+/* Utility: soft scanlines */
+.scanlines {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    rgba(0, 0, 0, 0) 3px,
+    rgba(0, 0, 0, 0) 6px
+  );
+  mix-blend-mode: overlay;
+  opacity: 0.15;
+}
+
+/* Utility: animated border */
+@keyframes borderShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
